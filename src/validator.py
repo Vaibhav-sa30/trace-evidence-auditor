@@ -15,7 +15,7 @@ def _split_urls(value: str) -> list[str]:
 
 
 def validate_prediction(record: dict, prediction: dict) -> dict:
-    supplied_quote = str(record.get("response_evidence_quote") or "")
+    supplied_quote = str(record.get("response_evidence_quote_excerpt") or "")
     supplied_urls = _split_urls(record.get("response_source_urls") or "")
     quote = str(prediction.get("supporting_quote") or "").strip()
     url = str(prediction.get("source_url") or "").strip()
