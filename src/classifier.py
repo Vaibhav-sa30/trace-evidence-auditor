@@ -34,7 +34,7 @@ Be conservative. A general safety statement is not automatically a response to t
 Return one JSON object with exactly these keys:
 attribution, action_level, supporting_quote, source_url, rationale, uncertainty.
 supporting_quote must be an exact substring of response_evidence_quote_excerpt, or an empty string.
-source_url must be one of response_source_urls, or an empty string.
+response_source_urls is a semicolon-separated list; source_url must be exactly one URL from that list, or an empty string.
 rationale should be concise and evidence-based. Do not reveal hidden chain-of-thought; provide a short decision summary.
 """
 
