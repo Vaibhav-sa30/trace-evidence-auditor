@@ -40,8 +40,25 @@ rationale should be concise and evidence-based. Do not reveal hidden chain-of-th
 
 
 def _client() -> OpenAI:
-    kwargs: dict[str, Any] = {}
+    """Create an OpenAI-compatible client.
+
+    Ollama's local OpenAI-compatible endpoint does not require a real API key.
+    For other providers, set OPENAI_API_KEY in the environment or .env file.
+    """
     base_url = os.getenv("OPENAI_BASE_URL")
+    api_key = os.getenv("OPENAI_API_KEY")
+
+    if not api_key:
+        if base_url and ("localhost" in base_url or "127.0.0.1" in base_url):
+            api_key = "ollama"
+        else:
+            raise RuntimeError(
+                "OPENAI_API_KEY is not set. For local Ollama, set "
+                "OPENAI_BASE_URL=http://localhost:11434/v1 and "
+                "OPENAI_API_KEY=ollama in your .env file."
+            )
+
+    kwargs: dict[str, Any] = {"api_key": api_key}
     if base_url:
         kwargs["base_url"] = base_url
     return OpenAI(**kwargs)
@@ -54,8 +71,9 @@ def classify_record(record: dict[str, Any], model: str | None = None) -> dict[st
         key: ("" if value is None else str(value))
         for key, value in record.items()
     }
+    selected_model = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
     response = client.chat.completions.create(
-        model=model or os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        model=selected_model,
         temperature=0,
         response_format={"type": "json_object"},
         messages=[
@@ -66,5 +84,5 @@ def classify_record(record: dict[str, Any], model: str | None = None) -> dict[st
     content = response.choices[0].message.content or "{}"
     result = json.loads(content)
     result["finding_id"] = payload.get("finding_id", "")
-    result["model"] = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+    result["model"] = selected_model
     return result
