@@ -41,24 +41,83 @@ trace-evidence-auditor/
     └── .gitkeep
 ```
 
-## Quick start
+## Quick start: local Ollama (recommended)
 
-Requires Python 3.10+ and an API key for an OpenAI-compatible chat-completions endpoint.
+The pilot uses the OpenAI Python SDK against Ollama's OpenAI-compatible local endpoint. This means the classifier can run locally without an OpenAI API key or per-token API charges.
+
+Requirements:
+- Python 3.10+
+- [Ollama](https://ollama.com/download) installed and running on the **same computer** where this repository's Python script runs.
+- Enough system memory to load the selected model.
+
+Clone the repository and create an environment:
 
 ```bash
+git clone https://github.com/Vaibhav-sa30/trace-evidence-auditor.git
+cd trace-evidence-auditor
 python -m venv .venv
-# Windows: .venv\Scripts\activate
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# Windows cmd.exe: .venv\\Scripts\\activate.bat
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Copy `.env.example` to `.env` and add your API key. Then run:
+In a separate terminal, make sure Ollama is running and download the model:
+
+```bash
+ollama pull gemma4:e2b
+ollama list
+```
+
+Copy `.env.example` to `.env`. The example is already configured for local Ollama:
+
+```env
+OPENAI_API_KEY=ollama
+OPENAI_BASE_URL=http://localhost:11434/v1
+OPENAI_MODEL=gemma4:e2b
+```
+
+The value `ollama` is a placeholder required by the OpenAI client; it is not a real API key. The requests go to the local Ollama endpoint.
+
+Run one record first as a smoke test:
+
+```bash
+python scripts/run_pilot.py --limit 1
+```
+
+If that succeeds, run the full 12-record pilot:
 
 ```bash
 python scripts/run_pilot.py
 ```
 
-Predictions and a compact evaluation summary are written to `results/`. The reference labels are loaded only after predictions have been generated. Run the deterministic validator tests with `python -m unittest discover -s tests -v`.
+To switch to the other model already used in this project, pull it and change `OPENAI_MODEL` in `.env`:
+
+```bash
+ollama pull gemma2:2b
+```
+
+For a comparison, save the first model's output files elsewhere before changing models, because the checkpoint is keyed by finding ID and completed records are skipped on subsequent runs. To deliberately rerun all records with the currently selected model:
+
+```bash
+python scripts/run_pilot.py --restart
+```
+
+## Alternative: hosted OpenAI-compatible API
+
+You can use a hosted provider instead by setting its API key, base URL, and model name in `.env`. Check that provider's pricing and free-tier limits. Do not commit `.env` or paste API keys into source files.
+
+## Resuming and checkpoints
+
+Every successful prediction is appended immediately to `results/predictions.jsonl`. If the process is interrupted or an API request fails, rerunning the same command skips finding IDs already present in the checkpoint and processes the remaining records. The script also rebuilds the JSON/CSV evaluation outputs from completed checkpoint entries.
+
+Use `--restart` to discard the checkpoint and start the selected input set again. Use `--limit N` for a small smoke test. Generated result files and checkpoints are ignored by Git.
+
+Run deterministic validator tests with:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Classification schema
 
