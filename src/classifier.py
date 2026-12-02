@@ -1,0 +1,70 @@
+"""LLM classification for the TRACE Evidence Auditor pilot."""
+from __future__ import annotations
+
+import json
+import os
+from typing import Any
+
+from openai import OpenAI
+
+ATTRIBUTION_LABELS = [
+    "Explicit attribution",
+    "No explicit attribution",
+    "No response located",
+]
+ACTION_LABELS = ["None", "Acknowledged", "Partial", "Substantive"]
+
+SYSTEM_PROMPT = """You are classifying evidence about a developer response to a specific third-party AI evaluation finding.
+
+Use ONLY the supplied record. Do not use outside knowledge and do not infer that a response exists beyond the supplied evidence.
+
+Attribution labels:
+- Explicit attribution: supplied evidence explicitly connects the developer response to this specific finding, evaluation, or evaluator.
+- No explicit attribution: a potentially relevant developer response is supplied, but the record does not explicitly connect it to this finding.
+- No response located: no developer response quotation or response-source URL is supplied. This means none is present in this record, not that none exists anywhere.
+
+Action levels:
+- None: no response action is evidenced.
+- Acknowledged: concern is recognised, but no meaningful mitigating action is evidenced.
+- Partial: some action is evidenced, but it does not fully address the finding.
+- Substantive: concrete action addressing the finding is evidenced.
+
+Be conservative. A general safety statement is not automatically a response to this finding. Do not treat a promise as a completed action. If evidence is insufficient, choose the less committal label and explain the uncertainty.
+
+Return one JSON object with exactly these keys:
+attribution, action_level, supporting_quote, source_url, rationale, uncertainty.
+supporting_quote must be an exact substring of response_evidence_quote, or an empty string.
+source_url must be one of response_source_urls, or an empty string.
+rationale should be concise and evidence-based. Do not reveal hidden chain-of-thought; provide a short decision summary.
+"""
+
+
+def _client() -> OpenAI:
+    kwargs: dict[str, Any] = {}
+    base_url = os.getenv("OPENAI_BASE_URL")
+    if base_url:
+        kwargs["base_url"] = base_url
+    return OpenAI(**kwargs)
+
+
+def classify_record(record: dict[str, Any], model: str | None = None) -> dict[str, Any]:
+    """Classify one input record and parse the JSON response."""
+    client = _client()
+    payload = {
+        key: ("" if value is None else str(value))
+        for key, value in record.items()
+    }
+    response = client.chat.completions.create(
+        model=model or os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        temperature=0,
+        response_format={"type": "json_object"},
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+        ],
+    )
+    content = response.choices[0].message.content or "{}"
+    result = json.loads(content)
+    result["finding_id"] = payload.get("finding_id", "")
+    result["model"] = model or os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+    return result
