@@ -26,13 +26,17 @@ trace-evidence-auditor/
 │   ├── README.md
 │   ├── pilot_inputs.csv
 │   └── pilot_reference.csv
+├── notebooks/
+│   └── evidence_audit.ipynb
+├── scripts/
+│   └── run_pilot.py
 ├── src/
 │   ├── __init__.py
 │   ├── classifier.py
 │   ├── validator.py
 │   └── evaluator.py
-├── scripts/
-│   └── run_pilot.py
+├── tests/
+│   └── test_validator.py
 └── results/
     └── .gitkeep
 ```
