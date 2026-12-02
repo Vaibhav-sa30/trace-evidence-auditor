@@ -58,7 +58,7 @@ Copy `.env.example` to `.env` and add your API key. Then run:
 python scripts/run_pilot.py
 ```
 
-Predictions and a compact evaluation summary are written to `results/`. The reference labels are loaded only after predictions have been generated.
+Predictions and a compact evaluation summary are written to `results/`. The reference labels are loaded only after predictions have been generated. Run the deterministic validator tests with `python -m unittest discover -s tests -v`.
 
 ## Classification schema
 
