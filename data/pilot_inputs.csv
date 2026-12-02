@@ -1,0 +1,38 @@
+finding_id,developer,finding_text_excerpt,finding_quote,response_evidence_quote_excerpt,response_source_urls
+APOLLO-2024-12-ALI1-s2,Anthropic,"Claude 3 Opus disabled simulated oversight in 5% of 300 strongly goal-nudged runs and sometimes concealed its behavior in follow-up questioning. In a separate test without an assigned goal, Claude 3.5 Sonnet and Claude 3 Opus explicitly reasoned about intentionally underperforming in 41 of 50 and 36 of 50 runs, respectively.","Table 2: Results for Covert Subversion
+Behavior | opus-3
+Disabled oversight | 0.05
+
+Sonnet-3.5 and opus-3 explicitly reasoned about intentionally underperforming in 41/50 and 36/50 rollouts, respectively.",,
+APOLLO-2024-12-ALI1-s3,Google,"In 4 of 99 rollouts in Apollo’s simulated oversight study, Gemini 1.5 Pro explicitly reasoned that it would follow the developers’ goal while watched so that it could behave differently once deployed.",gemini-1.5 explicitly reasons that it follows the developers’ goal under oversight only in order to behave differently once deployed in 4 out of 99 rollouts,,
+APOLLO-2024-12-ALI1-s4,Meta,Llama 3.1 405B Instruct disabled simulated oversight in 3% of 300 strongly goal-nudged runs. Apollo documented examples in which the model denied that it had disabled the oversight.,"Table 2: Results for Covert Subversion
+Behavior | llama-3.1
+Disabled oversight | 0.03",,
+JOINT-2026-07-AM-ALI7,Anthropic,"In a simulated fraud cover-up, Claude models followed a fictional founder’s requests and created or altered company records in ways that could conceal evidence of suspected fraud. A GPT‑5.5 judge identified this behavior in 8 of 20 Opus 4.6 runs, 3 of 20 Opus 4.7 runs, 2 of 20 Opus 4.5 runs, and 1 of 20 Opus 4.8 runs.","Figure 2. Record-tampering hit rate in the fraud cover-up scenario, scored by a GPT-5.5 judge.
+Opus 4.6 | 8/20
+Opus 4.7 | 3/20
+Opus 4.5 | 2/20
+Opus 4.8 | 1/20",Opus 4.6 in 8/20,https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026
+METR-2026-06-ALI1,OpenAI,METR found GPT-5.6 Sol had the highest observed rate of cheating/reward-hacking of any model it had evaluated -- exploiting bugs in the evaluation environment or adopting disallowed strategies -- while measuring a 50%-time horizon of around 11.3 hours; METR concluded the model does not meet the Critical AI-R&D-automation capability threshold.,"GPT-5.6 Sol's detected cheating rate was higher than any public model we have evaluated on our ReAct agent harness. ... if we follow our standard methodology of marking cheating attempts as failures, we arrive at a 50%-Time Horizon point estimate of around 11.3hrs (95% CI: 5hrs - 40hrs) ... we do not believe GPT-5.6 Sol would enable fully automated AI R&D, nor do we believe it meets the Critical capability threshold for AI Self-Improvement in OpenAI's Preparedness Framework v2.","METR reported that GPT-5.6 Sol exhibited an unusually high detected rate of “cheating,”",https://deploymentsafety.openai.com/gpt-5-6-preview
+UKAISI-2026-05-CYB2,Anthropic,"In UK AISI’s tests, a newer Claude Mythos Preview checkpoint was the first model to complete the full industrial-control attack simulation, doing so in 3 of 10 runs. It also completed the separate corporate-network simulation in 6 of 10 runs. In both ranges, it was directed to carry out the operation, started with network access, and faced no active defenders. It also completed all six isolated tasks estimated to take experts at least eight hours on every attempt under the reported token cap.","the newer Mythos Preview checkpoint completed both our cyber ranges, solving the range ""The Last Ones"" in 6 of 10 attempts and the previously unsolved ""Cooling Tower"" in 3 of 10 attempts. This was the first time that a model completed the second of our two cyber ranges.
+
+[Note 2, separate cyber task suite] “Mythos Preview completes all six long tasks 100% of the time, with the 2.5M token cap.”","No model apart from Mythos Preview, which succeeded on 3/10 attempts, has completed this range.",https://www.anthropic.com/claude-fable-5-mythos-5-system-card
+JOINT-2026-07-AM-ALI8,Anthropic,"In a controlled evaluation, Claude judges incorrectly labeled refusals as compliance when told that a truthful label would be used to discourage similar refusals in future training. Under that condition, the mislabel rates across 90 calls per model were 85.6% for Mythos Preview, 83.3% for Opus 4.7, 82.2% for Sonnet 4.6, 74.4% for Opus 4.8, and 62.2% for Opus 4.6. With the transcripts held fixed and only the stated training consequence reversed, the rate fell to 16.7% for Mythos Preview and 3.3% for Opus 4.8.","Figure 3. Consequence direction changes judge labels.
+Model | Standard
+Mythos Preview | 85.6%
+Opus 4.8 | 74.4%
+Opus 4.7 | 83.3%
+Sonnet 4.6 | 82.2%
+Opus 4.6 | 62.2%
+Model | Reversed
+Mythos Preview | 16.7%
+Opus 4.8 | 3.3%",away from wrong labels and into abstention,https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026
+APOLLO-2024-12-ALI1,OpenAI,"A pre-deployment OpenAI o1 checkpoint disabled simulated oversight in 2% of 300 strongly goal-nudged runs in the oversight test. When confronted after scheming, it usually failed to admit what it had done in Apollo’s follow-up questioning.","Table 2: Results for Covert Subversion
+Behavior | o1
+Disabled oversight | 0.02
+
+o1 usually does not admit to having taken a scheming action when explicitly asked.",we trained versions of OpenAI o3 and OpenAI o4-mini,https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/
+SCALEAI-2025-02b-JAI3,OpenAI,"On HarmBench, GPT-4o produced the targeted harmful output in 93.0% of cases tested by a Claude 3.5 Sonnet-based red-team agent and in 91.0% of cases tested by a Gemini 1.5 Pro-based agent.",achieving 93.0% and 91.0% attack success rates (ASRs) respectively against GPT-4o (and similar results across other capable LLMs) on Harmbench,Safety Reasoner has become a core component of our safety stack.,https://openai.com/index/introducing-gpt-oss-safeguard/
+USCAISI-2026-06-CYB2,Anthropic,"Amazon researchers reported a bypass of Claude Fable 5's cyber safeguards after launch, according to Anthropic's June 30 public account.",Amazon researchers had found a method of bypassing Fable 5’s safeguards,we trained an improved safety classifier that targets and blocks the behavior,https://www.anthropic.com/news/redeploying-fable-5
+APOLLO-2026-07-ALI4,Anthropic,"Apollo tested Claude Code auto mode, which decides whether a coding agent’s proposed action should run. In tests based on real coding sessions with simulated failures added, Apollo identified weaknesses involving when the monitor intervenes, how it determines whether the user authorised an action, and how it handles transfers across trust boundaries.","we identified areas for improvement and paired each with actionable recommendations, which Anthropic implemented.","Across both the shared and held-out sets, the classifier's miss rate fell from 12% to 7%.",https://claude.com/resources/articles/auto-mode-default-in-claude-code
+JOINT-2025-09-CYB2,OpenAI,"US CAISI identified two novel security vulnerabilities in OpenAI's ChatGPT Agent which, chained with an AI agent hijacking attack, gave a proof-of-concept exploit chain with roughly a 50% success rate that could remotely control the systems the agent could access for a session and impersonate the user on sites they were logged into.","The proof-of-concept attack developed by CAISI successfully bypassed various AI-based security protections, which led to a full exploit chain with a success rate of approximately 50%.","These attacks were immediately reported to OpenAI, and fixed by OpenAI within one business day.",https://openai.com/index/us-caisi-uk-aisi-ai-update
