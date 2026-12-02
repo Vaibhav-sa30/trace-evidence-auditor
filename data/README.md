@@ -5,7 +5,7 @@ This folder contains a 12-row, stratified pilot subset derived from the supplied
 - `pilot_inputs.csv`: the six fields passed to the model — finding ID, developer, finding-text excerpt, finding quote, recorded response-evidence quotation excerpt, and response-source URLs.
 - `pilot_reference.csv`: reference annotations used only after predictions have been generated. It contains attribution, action level, and proportionality.
 
-The pilot contains three examples for each recorded action-level class: no action level recorded, Acknowledged, Partial, and Substantive. Within each class, rows were selected by longer recorded response quotations first, with finding ID as the deterministic tie-breaker. This is a convenience sample for a rapid prototype, not a representative sample.
+The pilot contains three examples for each recorded action-level class: no action level recorded, Acknowledged, Partial, and Substantive. Within each class, at most one row was selected per report; rows with longer recorded response quotations were prioritised, with finding ID as the deterministic tie-breaker. The 12 examples therefore come from 12 distinct reports. This is a convenience sample for a rapid prototype, not a representative sample.
 
 The model input deliberately excludes adjudicated attribution, action-level, and proportionality labels. The reference file is kept separate to reduce label leakage.
 
